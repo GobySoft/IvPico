@@ -44,6 +44,12 @@ ctest --test-dir build
 
 `build.sh` passes any arguments on to IvPico's CMake, and `BUILD_DIR` overrides the build directory. Add `build/usr/bin` to your `PATH` to run the installed apps.
 
+## Versioning and ABI
+
+IvPico versions are `MAJOR.MINOR.PATCH` (`project()` in `CMakeLists.txt`, releases tagged `vX.Y.Z`), and the shared libraries' SONAME is `MAJOR.MINOR` (e.g. `libivpico_helm.so.0.1`). Patch releases keep the ABI of their series; a release that breaks it needs the next minor version, and with it a new SONAME.
+
+`scripts/abi_check.sh` (needs `abigail-tools`) compares the tree against the latest release of its series, and CI runs it on every push. Reviewed false positives go in `scripts/abi.supp`.
+
 ## Helm library
 
 *Outline, to be written:*
