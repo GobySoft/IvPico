@@ -1,5 +1,9 @@
 cmake_minimum_required(VERSION 3.13...4.2.3 FATAL_ERROR)
-project(ivpico CXX)
+project(ivpico VERSION 0.1.0 LANGUAGES CXX)
+
+# Patch releases keep the ABI (enforced by scripts/abi_check.sh), so an ABI break needs a new
+# minor version and with it a new SONAME
+set(IVPICO_SOVERSION "${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}")
 
 if(((NOT DEFINED CMAKE_CXX_STANDARD) OR ("${CMAKE_CXX_STANDARD}" STREQUAL "03") OR ("${CMAKE_CXX_STANDARD}" STREQUAL "11") OR ("${CMAKE_CXX_STANDARD}" STREQUAL "14")))
   set(CMAKE_CXX_STANDARD 17)

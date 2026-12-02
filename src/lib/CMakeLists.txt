@@ -27,6 +27,9 @@ if(enable_yaml)
   endif()
 endif()
 
+set_target_properties(ivpico_interface ivpico_helm PROPERTIES
+  VERSION ${PROJECT_VERSION} SOVERSION ${IVPICO_SOVERSION})
+
 install(TARGETS ivpico_interface ivpico_helm
   LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
   ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR})

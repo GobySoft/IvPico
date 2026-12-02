@@ -42,3 +42,23 @@ jobs:
           BUILD_DIR=build-noyaml ./build.sh -Denable_yaml=OFF
           ctest --test-dir build-noyaml --output-on-failure --no-tests=error \
             -R '^(helm|behavior_file|bhv_schema|closed_loop_s1_alpha_inline)$'
+
+  # Patch releases must keep the ABI of their series (see scripts/abi_check.sh)
+  abi-check:
+    name: ABI check
+    runs-on: ubuntu-24.04
+    container: ubuntu:26.04
+    steps:
+      # without git, checkout downloads a tarball with no tags to compare against
+      - name: Install git
+        run: apt-get update && apt-get install -y --no-install-recommends git ca-certificates
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Install dependencies
+        run: |
+          git config --global --add safe.directory '*'
+          ./init.sh
+          apt-get install -y --no-install-recommends abigail-tools
+      - name: Check ABI against the latest release of this series
+        run: scripts/abi_check.sh
